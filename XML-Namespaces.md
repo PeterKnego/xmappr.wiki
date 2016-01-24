@@ -3,20 +3,20 @@ Xmappr fully supports XML with namespaces. There are two ways to configure Xmapp
 
 ###Namespaces defined in configuration
 Namespace can be defined configuration-wide via `Xmappr.addNamespace("x","namespace")`, where `x` is a prefix. Namespaces defined in such way are available on all elements in Xmappr. Here is the code:
-```
+```java
 Xmappr xmappr = new Xmappr(Root.class);
 xmappr.addNamespace("y","customnamespace");   // Defining namespace instance-wide.
 Root root = (Root) xmappr.fromXML(reader);
 ```
 to map this XML:
-```
+```xml
 <x:root a="2.2" xmlns:x="customnamespace">
     some text
     <x:node>123</x:node>
 </x:root>
 ```
 to this class:
-```
+```java
 @RootElement("y:root")
 public class Root {
 
@@ -36,7 +36,7 @@ Instance-wide settings apply to all mappings in current Xmappr instance, so any 
 
 ###Namespaces defined on elements
 If you need to define a namespace only for a certain mapping or even for an element within a mapping than you can define the namespace on the element. Given the above XML, the mapping would be:
-```
+```java
 Xmappr xmappr = new Xmappr(Root.class);
 Root root = (Root) xmappr.fromXML(reader);
 
@@ -59,13 +59,13 @@ Using `@Namespaces` on a class applies also to all of it’s fields – you don�
 
 ###Overriding namespaces
 XML allows namespaces to be overriden within the same document:
-```
+```xml
 <x:root xmlns:x="customnamespace">
   <x:sub xmlns:x="anothernamespace">2</x:sub>
 </x:root>
 ```
 Here `<root>` element belongs to `customnamespace` and `<sub>` belongs to `anothernamespace`, but both are using same prefix `x`. The prefix was effectively overridden. Xmappr can handle this with such mapping:
-```
+```java
 @Namespaces("x=customnamespace")
 @RootElement("x:root")
 public class Root {
