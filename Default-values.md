@@ -1,7 +1,7 @@
 ##Default values
 
 Default values of XML elements and XML attributes can be defined in mapping configuration:
-```
+```java
 @RootElement
 class Root {
 
@@ -19,14 +19,14 @@ class Root {
 }
 ```
 when consuming this XML:
-```
+```xml
 <root>
     <a>some value</a>
     </b>
 </root>
 ```
 the following would all be true:
-```
+```java
 root.one == 1 // Attribute one is missing, so default value 1 is used.
 
 root.b == 2 // Element <b> is empty, so default value 2 is used.
