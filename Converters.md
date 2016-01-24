@@ -4,7 +4,7 @@ NOTE: all example mappings shown in this section are made with annotations. You 
 Converters are used to convert XML nodes to Java types. Xmappr automatically chooses the right converter based on the field type to which given XML node is mapped. There are two abstract converter types: `ValueConverter` and `ElementConverter`. Each concrete converter extends one of them. Value converters take a simple string value and convert it to object of target type. Element converters are more complex: they convert whole XML sub-elements. They take the XML parser as input, traverse the whole XML sub-element and create an object of target type. Value converters are used to convert attribute and text values, while element converters are used to convert whole sub-element trees.
 
 But don’t fret: Xmappr chooses the right converter automatically based on the target field type:
-```
+```java
 @RootElement
 public static class Root {
 
@@ -29,7 +29,7 @@ While built-in converters are sufficient for most common situations, there will 
 But if your target field maps to XML sub-element that contains attributes or other sub-elements, then you need to extend the ElementConverter.
 
 Let’s look at this XML for example:
-```
+```xml
 <root a='aaa'>
   some text
   <simple>5</simple>
@@ -47,7 +47,7 @@ Once you write your custom converter, you have to register it with Xmappr:
 
 ###Using custom converter configuration-wide
 Custom converters can be added to a top-level configuration so they will be automatically used on all appropriate types. (This is not Xmappr global – you can create many different Xmappr instances and use them independently. They do not share configuration settings).
-```
+```java
 Xmappr xmappr = new Xmappr(MyClass.class);
 xmappr.addConverter(new MyCustomConverter());
 ```
@@ -56,7 +56,7 @@ When converters are added to Xmappr instance they will be picked up automaticall
 All Converter implementations must implement `Converter.canConvert(Class type)` method and decide for themselves which classes they can convert. Xmappr calls this method on all converters at configuration time to decide which converter can convert the target class.
 
 Multiple custom converters can be configured like this:
-```
+```java
 xmappr.addConverter(new MyCustomConverter());
 xmappr.addConverter(new MyOtherConverter());
 ```
@@ -64,7 +64,7 @@ NOTE: order of declaring converters is important! Xmappr will probe declared con
 
 ###Assigning converter to a field
 Converters can be assigned directly to a field via annotations . In this case converter is fixed and is not inferred from field type:
-```
+```java
 public static class Root {
 
     @Attribute(converter = ExternalConverter.class)
@@ -81,7 +81,7 @@ public static class Root {
 ##Writing custom converters
 ###Extending ValueConverter
 Writing your own `ValueConverter` is pretty trivial – just extend `ValueConverter` class. An example is Xmappr’s own `IntConverter`:
-```
+```java
 public class IntConverter extends ValueConverter {
 
     // Indicates if this converter can convert given target type.
