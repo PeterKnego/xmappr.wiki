@@ -2,12 +2,12 @@
 Xmappr is a small and fast library that maps arbitrary XML to your classes. It was designed to handle complex XML coming from external sources, where you do not have control over how it’s generated nor when it’s structure (schema) changes. Xmappr’s biggest strength is that it let’s you map just a part of XML document that is of interest to you.
 
 Let’s give it a spin with this first example. You want to map this XML:
-```
-<root a="2.2">
-    some text
-    <node>123</node>
-</root>
-```
+
+    <root a="2.2">
+        some text
+        <node>123</node>
+    </root>
+
 to this class:
 ```
 @RootElement
