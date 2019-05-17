@@ -1,4 +1,4 @@
-##Preserving order of XML elements
+## Preserving order of XML elements
 
 XML elements are ordered and this order may be significant. An example is XHTML. Unfortunately Java classes, and the fields within them, are not ordered. One way to retain order is to use `java.util.Collection`.
 
