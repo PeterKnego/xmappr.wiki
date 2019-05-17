@@ -1,4 +1,4 @@
-##Default values
+## Default values
 
 Default values of XML elements and XML attributes can be defined in mapping configuration:
 ```java
