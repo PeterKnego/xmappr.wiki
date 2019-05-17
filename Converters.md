@@ -1,4 +1,4 @@
-##About converters
+## About converters
 NOTE: all example mappings shown in this section are made with annotations. You can make equivalent mappings via XML configuration as described in quick start.
 
 Converters are used to convert XML nodes to Java types. Xmappr automatically chooses the right converter based on the field type to which given XML node is mapped. There are two abstract converter types: `ValueConverter` and `ElementConverter`. Each concrete converter extends one of them. Value converters take a simple string value and convert it to object of target type. Element converters are more complex: they convert whole XML sub-elements. They take the XML parser as input, traverse the whole XML sub-element and create an object of target type. Value converters are used to convert attribute and text values, while element converters are used to convert whole sub-element trees.
@@ -20,7 +20,7 @@ public static class Root {
 ```
 In this example field ‘a’ will be automatically handled by `FloatConverter`, field `node` by `IntConverter` and `text` by `StringConverter`. Putting right annotation on the field is all that user needs to do for this to happen.
 
-##Built-in converters
+## Built-in converters
 Xmappr comes with a basic set of value converters that handle most common Java types: `String`, `int`, `long`, `short`, `boolean`, `float`, `double`, `byte`, `char`, `BigDecimal`, `BigInteger`, `byte[]` and `Date`. There are also a few basic element converter types: `ClassConverter`, `CollectionConverter` and a few others used internally. `ClassConverter` is the most complex of converters and it’s task is to handle users classes. `CollectionConverter` is used when target field is a `java.util.Collection`.
 
 ##Custom converters
@@ -45,7 +45,7 @@ NOTE: You need to write a custom converter only if your field’s type is a comp
 
 Once you write your custom converter, you have to register it with Xmappr:
 
-###Using custom converter configuration-wide
+### Using custom converter configuration-wide
 Custom converters can be added to a top-level configuration so they will be automatically used on all appropriate types. (This is not Xmappr global – you can create many different Xmappr instances and use them independently. They do not share configuration settings).
 ```java
 Xmappr xmappr = new Xmappr(MyClass.class);
@@ -62,7 +62,7 @@ xmappr.addConverter(new MyOtherConverter());
 ```
 NOTE: order of declaring converters is important! Xmappr will probe declared converters in LIFO order: last added converter will be probed first. Custom converters before built-in ones. In case two converters declare to be able to convert the same type, the one that was added last will be used.
 
-###Assigning converter to a field
+### Assigning converter to a field
 Converters can be assigned directly to a field via annotations . In this case converter is fixed and is not inferred from field type:
 ```java
 public static class Root {
@@ -78,8 +78,8 @@ public static class Root {
 }
 ```
 
-##Writing custom converters
-###Extending ValueConverter
+## Writing custom converters
+### Extending ValueConverter
 Writing your own `ValueConverter` is pretty trivial – just extend `ValueConverter` class. An example is Xmappr’s own `IntConverter`:
 ```java
 public class IntConverter extends ValueConverter {
@@ -100,16 +100,16 @@ public class IntConverter extends ValueConverter {
 }
 ```
 
-###Extending ElementConverter
+### Extending ElementConverter
 Writing your own element converter is a bit more complex. Element converters are responsible for parsing XML on their own and producing an instance of the target type. Please take a look at the `DOMelementConverter` class for example.
 
 (this section will be expanded in the future. In the mean time, if you need help with custom converters open an issue)
 
-###Thread safety
+### Thread safety
 Xmappr is thread safe, i.e. it can be safely invoked from various threads concurrently. This means that also all converters are thread safe. To achieve this they adhere to one of this rules:
 
 Converters must be immutable, which means that they have no internal state or their internal state is also immutable (doesn’t change after initialization).
 If they must have internal state which is mutable they should initialize it on first use and save it to ThreadLocal.
 One of the converters which does this (point 2.) is DateConverter. Internally it uses java.text.DateFormat, which is slow to initialize (so we don’t want to do it on every invocation) and is also not thread safe. So we initialize it on first use and save it to ThreadLocal.
 
-For efficient use of `ThreadLocal` and fast multithreading it’s best to use thread pools. More about it in section on safe multi-threaded use.
+For efficient use of `ThreadLocal` and fast multithreading it's best to use thread pools. More about it in section on safe multi-threaded use.
