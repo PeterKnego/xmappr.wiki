@@ -1,4 +1,4 @@
-##Mapping multiple XML elements to a Collection
+## Mapping multiple XML elements to a Collection
 
 Xmappr can map multiple XML elements to a subtype of `java.util.Collection`.
 ```xml
@@ -19,7 +19,7 @@ class Root{
 ```
 Here Xmappr will take every <number> element, convert it to `Integer` and add it to an instance of `ArrayList`.
 
-##Mapping different elements to a Collection
+## Mapping different elements to a Collection
 Sometimes different XML elements must be mapped to the same `Collection`:
 ```xml
 <root>
@@ -43,7 +43,7 @@ class Root{
 ```
 The `@Elements` annotation wraps multiple `@Element` annotations so that multiple mappings can be defined on one `Collection`. Every `@Element` mapping can have it's own target type or converter defined.
 
-##Wildcard mapping
+## Wildcard mapping
 When there are a lot of different XML subelements, they can all be mapped to a single `java.util.Collection` with one `@Element` line.
 
 Given the above XML snippet a wildcard mapping can be done like this:
@@ -61,7 +61,7 @@ Here all subelements of the `<root>` element will be mapped to the number field.
 
 **NOTE2:** There can be only one wildcard mapping used per class. Otherwise Xmappr would not know to which mapping to assign the XML element and would throw an exception.
 
-##Mixing different mappings
+## Mixing different mappings
 It's also possible to mix-and-match named `@Elements` and wildcard `@Elements`:
 ```java
 @RootElement
@@ -76,7 +76,7 @@ class Root{
 ```
 Element `<one>` will be converted to `Integer`, while `<two>` and `<three>` will be converted to `DomElement`.
 
-##Using custom converter
+## Using custom converter
 Custom target type or converter can be used also with wildcard mappings:
 ```java
 @RootElement
@@ -90,7 +90,7 @@ In this case all XML elements will be converted to the type that `MyCustomConver
 
 **NOTE:** If you use a custom converter with a wildcard mapping, then this custom converter must have a way of producing XML element names from Java objects. Take a look at NumbersConverter in WildcardMappingTest.java to see how it can be done.
 
-##Mapping XML elements and XML text to a Collection
+## Mapping XML elements and XML text to a Collection
 XML element mappings can be mixed with XML text mappings.
 ```xml
 <root>
@@ -112,7 +112,7 @@ class Root{
 ```
 List elements will contain the following elements in this order: `DomElement`, `String("first text")`, `DomElement` and `String("second text")`. NOTE: Mixing XML text and XML elements is useful when mapping XHTML.
 
-##Mapping multiple XML attributes to a Map
+## Mapping multiple XML attributes to a Map
 Multiple XML attributes can be mapped to `java.util.Map` much the same way as XML elements are mapped to a `Collection`, as described in the previous section. There are however some differences and it's best to explain them on a big example:
 ```xml
 <root a='alpha' b='10' c='gamma' d='delta' e='epsilon' i='iota' k='3.14' l='lambda' />
