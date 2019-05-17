@@ -55,7 +55,7 @@ public class Root {
 }
 ```
 Using `@Namespaces` on a class applies also to all of it’s fields – you don’t need to repeat `@Namespaces` on class fields if it’s already defined on class. 
-**NOTE:** Unlike XML namespace definitions which are inherited by sub-elements, `@Namespaces` definitions are defined on particular field or class and are not inherited by referenced classes. E.g. you have to repeat ``@Namespaces definition of each class/or field where you need to use it.
+**NOTE:** Unlike XML namespace definitions which are inherited by sub-elements, `@Namespaces` definitions are defined on particular field or class and are not inherited by referenced classes. E.g. you have to repeat `@Namespaces` definition of each class/or field where you need to use it.
 
 ### Overriding namespaces
 XML allows namespaces to be overriden within the same document:
