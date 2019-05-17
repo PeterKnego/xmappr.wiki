@@ -1,7 +1,7 @@
-##XML Namespaces
+## XML Namespaces
 Xmappr fully supports XML with namespaces. There are two ways to configure Xmappr to use namespaces: configuration-wide or per element.
 
-###Namespaces defined in configuration
+### Namespaces defined in configuration
 Namespace can be defined configuration-wide via `Xmappr.addNamespace("x","namespace")`, where `x` is a prefix. Namespaces defined in such way are available on all elements in Xmappr. Here is the code:
 ```java
 Xmappr xmappr = new Xmappr(Root.class);
@@ -34,7 +34,7 @@ Note that you don’t have to use the same prefix in your code and in XML – th
 
 Instance-wide settings apply to all mappings in current Xmappr instance, so any namespace defined on Xmappr instance will apply to all elements in all mappings.
 
-###Namespaces defined on elements
+### Namespaces defined on elements
 If you need to define a namespace only for a certain mapping or even for an element within a mapping than you can define the namespace on the element. Given the above XML, the mapping would be:
 ```java
 Xmappr xmappr = new Xmappr(Root.class);
@@ -57,7 +57,7 @@ public class Root {
 Using `@Namespaces` on a class applies also to all of it’s fields – you don’t need to repeat `@Namespaces` on class fields if it’s already defined on class. 
 **NOTE:** Unlike XML namespace definitions which are inherited by sub-elements, `@Namespaces` definitions are defined on particular field or class and are not inherited by referenced classes. E.g. you have to repeat ``@Namespaces definition of each class/or field where you need to use it.
 
-###Overriding namespaces
+### Overriding namespaces
 XML allows namespaces to be overriden within the same document:
 ```xml
 <x:root xmlns:x="customnamespace">
